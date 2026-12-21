@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة ذكية لثيمات زد</title>
+<meta name="description" content="اختر نشاط متجرك وشاهد ثيم زد على متجر معاينة حقيقي ثم فعّله من سوق زد.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f3ee;color:#171412;line-height:1.6}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,100%);margin:auto;padding:16px}
+header{padding:28px 0 12px}.eyebrow{color:#b6533d;font-weight:700}
+h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.15;margin:.2em 0}
+.lead{color:#5c554e;max-width:46rem}
+.activities{display:flex;gap:8px;overflow-x:auto;padding:10px 0 16px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid #d8cec2;background:#fff;border-radius:999px;padding:9px 16px}
+.chip[aria-pressed="true"]{background:#171412;color:#fff;border-color:#171412}
+.grid{display:grid;gap:18px}
+@media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.panel{background:#fff;border:1px solid #e4dbd0;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(23,20,18,.06)}
+.preview-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.toggle{display:flex;border:1px solid #d8cec2;border-radius:999px;overflow:hidden}
+.toggle button{border:0;background:#fff;padding:8px 14px}.toggle button[aria-pressed="true"]{background:#171412;color:#fff}
+.frame-shell{margin:14px auto;background:#111;border-radius:28px;padding:10px;transition:max-width .25s}
+.frame-shell.mobile{max-width:390px}.frame-shell.desktop{max-width:100%;border-radius:16px}
+iframe{display:block;width:100%;height:620px;border:0;border-radius:20px;background:#fff}
+.frame-shell.desktop iframe{height:560px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;text-decoration:none;font-weight:700;border:1px solid #171412}
+.btn.primary{background:#d9785f;border-color:#d9785f;color:#fff}.btn.ghost{background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cards{display:grid;gap:14px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:2px solid transparent;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(23,20,18,.06)}
+.card.active{border-color:#d9785f}
+.cover{min-height:150px;display:flex;align-items:end;padding:16px;color:#fff;font-size:1.7rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));background-size:cover;background-position:center}
+.card-body{padding:16px}.price{font-size:1.25rem;font-weight:800}.muted{color:#6b6259}
+.counters{font-size:.9rem;color:#6b6259;margin-top:8px}
+select{width:100%;padding:11px;border:1px solid #d8cec2;border-radius:12px;background:#fff;font:inherit}
+.compare-grid{display:grid;gap:12px}@media(min-width:700px){.compare-grid{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.95rem}
+th,td{border-top:1px solid #e4dbd0;padding:10px;text-align:right;vertical-align:top}
+.note{background:#fff7f2;border:1px solid #f0c9bb;border-radius:14px;padding:12px}
+footer{color:#6b6259;padding:28px 0}
+:focus-visible{outline:3px solid #d9785f;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">ثيمات متجر زد</div>
+<h1>شوف الثيم على متجر حقيقي، من نشاطك أنت</h1>
+<p class="lead">اختر نشاط متجرك، جرّب المعاينة الحية بمقاس الموبايل أو الكمبيوتر، وقارن بين ثيمين قبل ما تفعّل من سوق زد.</p>
+</header>
+
+<nav class="activities" id="activities" aria-label="اختيار نشاط المتجر"></nav>
+<p class="note" id="activityNote" hidden></p>
+
+<main class="grid">
+<section class="panel" aria-labelledby="previewTitle">
+<div class="preview-head">
+<div><h2 id="previewTitle">المعاينة الحية</h2><div class="muted" id="previewMeta"></div></div>
+<div class="toggle" role="group" aria-label="مقاس المعاينة">
+<button type="button" id="mobileBtn" aria-pressed="true">موبايل</button>
+<button type="button" id="desktopBtn" aria-pressed="false">كمبيوتر</button>
+</div>
+</div>
+<div class="frame-shell mobile" id="frameShell">
+<iframe id="previewFrame" title="معاينة حية لثيم زد" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<div class="actions">
+<a class="btn ghost" id="openFull" target="_blank" rel="noopener">افتح المعاينة كاملة</a>
+<a class="btn primary" id="activateMain" target="_blank" rel="noopener">فعّل الثيم</a>
+</div>
+<p class="muted">لو منع متجر المعاينة التضمين داخل إطار، استخدم «افتح المعاينة كاملة».</p>
+</section>
+
+<section class="panel" aria-labelledby="compareTitle">
+<h2 id="compareTitle">قارن بين ثيمين</h2>
+<div class="compare-grid">
+<label>الثيم الأول<select id="compareA"></select></label>
+<label>الثيم الثاني<select id="compareB"></select></label>
+</div>
+<div id="compareTable"></div>
+</section>
+</main>
+
+<section aria-labelledby="themesTitle">
+<h2 id="themesTitle">الثيمات السبعة</h2>
+<div class="cards" id="cards"></div>
+</section>
+
+<footer>العدادات محلية على جهازك فقط، وتزيد مرة واحدة لكل زائر لكل إجراء. لا تتبع خارجي ولا إعلانات.</footer>
+</div>
+
+<script>
+/* ===== ملف الإعداد الواحد: عدّل البيانات هنا فقط ===== */
+const CONFIG = {
+  activities: [
+    {id:"perfumes",label:"عطور",themeId:"abaq-oud"},
+    {id:"beauty",label:"تجميل",themeId:"nadara"},
+    {id:"kids",label:"أطفال",themeId:"shafif",note:"لا يوجد ثيم أطفال متخصص ضمن السبعة؛ المعروض «شفيف» لأنه متعدد الأقسام."},
+    {id:"sports",label:"رياضة",themeId:"shafif",note:"لا يوجد ثيم رياضة متخصص ضمن السبعة؛ المعروض «شفيف» لأنه متعدد الأقسام."},
+    {id:"electronics",label:"إلكترونيات",themeId:"shuaa"},
+    {id:"decor",label:"ديكور وهدايا",themeId:"rawnaqti"},
+    {id:"health",label:"صحة",themeId:"nabd"}
+  ],
+  compareLabels:["الهيكل العام","صفحة المنتج","السلة والدفع","التصنيفات والفلاتر","الأنسب لنشاط إيه"],
+  themes:[
+    {id:"shafif",name:"شفيف",activity:"متجر متعدد الأقسام (إلكترونيات، أثاث، أزياء، عطور)",price:"765.90 ر.س",cover:"covers/shafif.jpg",colors:["#171412","#d9785f"],preview:"https://e2hhyb.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/90725aad-690a-4f45-baed-18339375cd2a",compare:["أقسام منفصلة لكل مجال داخل متجر واحد","صفحة منتج بعدّاد كمية وبلوك «أكمل الإطلالة»","سلة جانبية منسدلة مع ملخص وإتمام مباشر","فلاتر وترتيب داخل التصنيف","متجر يبيع أكثر من نوع"]},
+    {id:"nadara",name:"نُضارة",activity:"تجميل وعناية (مكياج، شعر، بشرة)",price:"401.35 ر.س",cover:"covers/nadara.jpg",colors:["#7c3f58","#e8a7bf"],preview:"https://aa0lxq.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/726352f6-454c-4dd7-b3be-2e319ae95234",compare:["تصنيفات مبنية على الروتين: مكياج، شعر، بشرة","صفحة منتج بتفاصيل المكوّنات والحجم وطريقة الاستخدام","سلة بملخص طلب وتعديل كمية وحذف","تصنيفات تجميل مباشرة بدون تشتيت","تجميل وعناية"]},
+    {id:"nabd",name:"نبض الصحة",activity:"صيدلية ومنتجات صحية",price:"370.30 ر.س",cover:"covers/nabd.jpg",colors:["#0f766e","#5eead4"],preview:"https://kyxilw.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/957756f4-3f9f-4d3b-968c-cbff782aeddb",compare:["أقسام خدمات صحية بجانب المنتجات: استشارة صيدلي وحجز مواعيد","صفحة منتج بمعلومات سريعة ومراجعة صيدلي وتوصيل مبرد","سلة قياسية بملخص وكوبون","تصنيفات طبية: مكملات، بشرة، أم وطفل، أجهزة صحية","صيدلية ومنتجات صحية"]},
+    {id:"abaq-oud",name:"عبق عود",activity:"عطور وعود وبخور",price:"435.85 ر.س",cover:"covers/abaq-oud.jpg",colors:["#3b2416","#c08a3e"],preview:"https://dfs90k.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/ea6d9f8d-831c-402d-b759-16555b56cbae",compare:["معرض منتج ثابت مع تمرير المحتوى","تصنيفات بشكل لوك بوك للعطور","سلة بخطوتين","تصنيفات عطور وعود وبخور","عطور وعود"]},
+    {id:"rawnaqti",name:"رونقتي",activity:"ديكور منزل وهدايا",price:"483.00 ر.س",cover:"covers/rawnaqti.jpg",colors:["#5b4a68","#d6b25e"],preview:"https://d7rqlp.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/b7329439-993a-4a49-ad3a-9d142c88b614",compare:["صفحة منتج بعمود شراء ثابت أثناء التمرير","شبكة منتجات بأربعة أعمدة وشارة خصم","سلة بثلاث خطوات","كروت تصنيفات بعمودين","ديكور منزل وهدايا"]},
+    {id:"areej",name:"أريج",activity:"عطور وعود",price:"493.35 ر.س",cover:"covers/areej.jpg",colors:["#4a2c14","#e0b36a"],preview:"https://8ntovk.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/949c6b2d-a1b1-4919-add6-fa07e9f884a8",compare:["هيرو بصورة كاملة بعرض الشاشة","صفحة منتج بصورة كبيرة وبطاقة تفاصيل (التركيبة وطريقة الاستخدام)","زرّا «أضف إلى السلة» و«اشترِ الآن» مع عدّاد كمية","تصنيفات عطور مركّزة","عطور وعود"]},
+    {id:"shuaa",name:"شعاع",activity:"إلكترونيات",price:"573.85 ر.س",cover:"covers/shuaa.jpg",colors:["#172554","#38bdf8"],preview:"https://b5vj9n.zid.store/",market:"https://themes.zid.sa/ar-sa/theme/9fda3d39-8593-423a-9a49-330b23812fb9",compare:["فلاتر جانبية (سعر وتوفر) في صفحة التصنيف","صفحة منتج بعدّاد كمية وشراء فوري و«ممكن يعجبك كمان»","أطقم جاهزة حسب الاستخدام: عمل، سفر، ألعاب","أقسام حسب نوع الجهاز","إلكترونيات"]}
+  ]
+};
+/* ===== نهاية الإعداد ===== */
+
+const $=s=>document.querySelector(s);
+const byId=id=>CONFIG.themes.find(t=>t.id===id);
+let current=byId(CONFIG.activities[0].themeId);
+
+/* عدادات محلية حقيقية: مرة واحدة لكل زائر لكل ثيم وإجراء */
+function bump(themeId,action){
+  try{
+    const seenKey=`zid-preview-seen:${themeId}:${action}`;
+    const countKey=`zid-preview-count:${themeId}:${action}`;
+    if(localStorage.getItem(seenKey)) return Number(localStorage.getItem(countKey)||0);
+    const next=Number(localStorage.getItem(countKey)||0)+1;
+    localStorage.setItem(countKey,String(next));
+    localStorage.setItem(seenKey,"1");
+    return next;
+  }catch(e){return 0}
+}
+function count(themeId,action){
+  try{return Number(localStorage.getItem(`zid-preview-count:${themeId}:${action}`)||0)}catch(e){return 0}
+}
+function refreshCounters(){
+  document.querySelectorAll("[data-counters]").forEach(el=>{
+    const id=el.dataset.counters;
+    el.textContent=`فتح المعاينة: ${count(id,"preview")} · ضغط «فعّل»: ${count(id,"activate")}`;
+  });
+}
+
+function selectTheme(theme,{countPreview=true}={}){
+  current=theme;
+  $("#previewTitle").textContent=`المعاينة الحية — ${theme.name}`;
+  $("#previewMeta").textContent=`${theme.activity} · ${theme.price}`;
+  const frame=$("#previewFrame");
+  if(frame.src!==theme.preview) frame.src=theme.preview;
+  $("#openFull").href=theme.preview;
+  $("#activateMain").href=theme.market;
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.dataset.id===theme.id));
+  if(countPreview) bump(theme.id,"preview");
+  refreshCounters();
+}
+
+function renderActivities(){
+  const nav=$("#activities");
+  CONFIG.activities.forEach((a,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="chip";b.textContent=a.label;
+    b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.onclick=()=>{
+      nav.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      const note=$("#activityNote");
+      note.hidden=!a.note;note.textContent=a.note||"";
+      selectTheme(byId(a.themeId));
+      document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"});
+    };
+    nav.appendChild(b);
+  });
+}
+
+function renderCards(){
+  const box=$("#cards");
+  CONFIG.themes.forEach(theme=>{
+    const card=document.createElement("article");
+    card.className="card";card.dataset.id=theme.id;
+    const cover=document.createElement("div");
+    cover.className="cover";cover.textContent=theme.name;
+    cover.style.setProperty("--c1",theme.colors[0]);
+    cover.style.setProperty("--c2",theme.colors[1]);
+    if(theme.cover) cover.style.backgroundImage=`linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url("${theme.cover}")`;
+    const body=document.createElement("div");body.className="card-body";
+    body.innerHTML=`<h3></h3><div class="muted"></div><div class="price"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-preview>عاين هنا</button>
+        <a class="btn primary" target="_blank" rel="noopener" data-activate>فعّل الثيم</a>
+      </div>
+      <div class="counters" data-counters="${theme.id}"></div>`;
+    body.querySelector("h3").textContent=theme.name;
+    body.querySelector(".muted").textContent=theme.activity;
+    body.querySelector(".price").textContent=theme.price;
+    body.querySelector("[data-preview]").onclick=()=>selectTheme(theme);
+    const act=body.querySelector("[data-activate]");
+    act.href=theme.market;
+    act.onclick=()=>{bump(theme.id,"activate");refreshCounters()};
+    card.append(cover,body);box.appendChild(card);
+  });
+}
+
+function renderCompare(){
+  const a=byId($("#compareA").value),b=byId($("#compareB").value);
+  const rows=CONFIG.compareLabels.map((label,i)=>
+    `<tr><th>${label}</th><td>${a.compare[i]}</td><td>${b.compare[i]}</td></tr>`).join("");
+  $("#compareTable").innerHTML=`<table><thead><tr><th>وجه المقارنة</th><th>${a.name}<br>${a.price}</th><th>${b.name}<br>${b.price}</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function initCompare(){
+  [$("#compareA"),$("#compareB")].forEach((sel,i)=>{
+    CONFIG.themes.forEach(t=>{
+      const o=document.createElement("option");o.value=t.id;o.textContent=t.name;sel.appendChild(o);
+    });
+    sel.value=CONFIG.themes[i===0?3:5].id;
+    sel.onchange=renderCompare;
+  });
+  renderCompare();
+}
+
+function setMode(mode){
+  $("#frameShell").className=`frame-shell ${mode}`;
+  $("#mobileBtn").setAttribute("aria-pressed",mode==="mobile"?"true":"false");
+  $("#desktopBtn").setAttribute("aria-pressed",mode==="desktop"?"true":"false");
+}
+$("#mobileBtn").onclick=()=>setMode("mobile");
+$("#desktopBtn").onclick=()=>setMode("desktop");
+$("#openFull").onclick=()=>{bump(current.id,"preview");refreshCounters()};
+$("#activateMain").onclick=()=>{bump(current.id,"activate");refreshCounters()};
+
+renderActivities();renderCards();initCompare();selectTheme(current);
+</script>
+</body>
+</html>
