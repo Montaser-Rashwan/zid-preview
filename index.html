@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معاينة ذكية لثيمات زد</title>
-<meta name="description" content="اختر نشاط متجرك وشاهد ثيم زد على متجر معاينة حقيقي ثم فعّله من سوق زد.">
+<title>لقطات من متاجر معاينة ثيمات زد</title>
+<meta name="description" content="اختر نشاط متجرك، شاهد لقطة من متجر المعاينة لكل ثيم، وافتح المتجر نفسه لتجربته، ثم قارن وفعّل من سوق زد.">
 <style>
 *{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f3ee;color:#171412;line-height:1.6}
@@ -36,7 +36,6 @@ h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.15;margin:.2em 0}
 .card.active{border-color:#d9785f;box-shadow:0 0 0 3px rgba(217,120,95,.35)}
 .cover{min-height:150px;display:flex;align-items:end;padding:16px;color:#fff;font-size:1.7rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));background-size:cover;background-position:center}
 .card-body{padding:16px}.price{font-size:1.25rem;font-weight:800}.muted{color:#6b6259}
-.counters{font-size:.9rem;color:#6b6259;margin-top:8px}
 select{width:100%;padding:11px;border:1px solid #d8cec2;border-radius:12px;background:#fff;font:inherit}
 .compare-grid{display:grid;gap:12px}@media(min-width:700px){.compare-grid{grid-template-columns:1fr 1fr}}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.95rem}
@@ -50,8 +49,8 @@ footer{color:#6b6259;padding:28px 0}
 <div class="wrap">
 <header>
 <div class="eyebrow">ثيمات متجر زد</div>
-<h1>شوف الثيم على متجر حقيقي، من نشاطك أنت</h1>
-<p class="lead">اختر نشاط متجرك، جرّب المعاينة الحية بمقاس الموبايل أو الكمبيوتر، وقارن بين ثيمين قبل ما تفعّل من سوق زد.</p>
+<h1>اختر نشاط متجرك، وشاهد الثيم قبل ما تفعّله</h1>
+<p class="lead">لكل ثيم متجر معاينة مستقل. هنا تشاهد لقطة من المتجر، وتفتح المتجر نفسه من الزر المخصص لتجربة الثيم على موبايلك أو الكمبيوتر، ثم تقارن بين ثيمين وتفعّل ما يناسبك من سوق زد.</p>
 </header>
 
 <nav class="activities" id="activities" aria-label="اختيار نشاط المتجر"></nav>
@@ -60,8 +59,8 @@ footer{color:#6b6259;padding:28px 0}
 <main class="grid">
 <section class="panel" aria-labelledby="previewTitle">
 <div class="preview-head">
-<div><h2 id="previewTitle">المعاينة الحية</h2><div class="muted" id="previewMeta"></div></div>
-<div class="toggle" role="group" aria-label="مقاس المعاينة">
+<div><h2 id="previewTitle">لقطة من متجر المعاينة</h2><div class="muted" id="previewMeta"></div></div>
+<div class="toggle" role="group" aria-label="مقاس اللقطة">
 <button type="button" id="mobileBtn" aria-pressed="true">موبايل</button>
 <button type="button" id="desktopBtn" aria-pressed="false">كمبيوتر</button>
 </div>
@@ -70,10 +69,10 @@ footer{color:#6b6259;padding:28px 0}
 <img id="previewShot" alt="غلاف الثيم" width="1280" height="720" loading="lazy">
 </div>
 <div class="actions">
-<a class="btn ghost" id="openFull" target="_blank" rel="noopener">افتح المعاينة كاملة</a>
-<a class="btn primary" id="activateMain" target="_blank" rel="noopener">فعّل الثيم</a>
+<a class="btn primary" id="openFull" target="_blank" rel="noopener">جرّب الثيم على متجر المعاينة</a>
+<a class="btn ghost" id="activateMain" target="_blank" rel="noopener">فعّل الثيم من سوق زد</a>
 </div>
-<p class="muted">الصورة لقطة حقيقية من متجر المعاينة بمقاس ١٢٨٠×٧٢٠. للتجربة الحية الكاملة استخدم «افتح المعاينة كاملة».</p>
+<p class="muted">الصورة لقطة من متجر المعاينة بمقاس ١٢٨٠×٧٢٠. متاجر زد لا تسمح بعرض المتجر داخل صفحة أخرى، لذلك التجربة الحية تكون في المتجر نفسه من زر «جرّب الثيم على متجر المعاينة».</p>
 </section>
 
 <section class="panel" aria-labelledby="compareTitle">
@@ -91,7 +90,7 @@ footer{color:#6b6259;padding:28px 0}
 <div class="cards" id="cards"></div>
 </section>
 
-<footer>العدادات محلية على جهازك فقط، وتزيد مرة واحدة لكل زائر لكل إجراء. لا تتبع خارجي ولا إعلانات.</footer>
+<footer>كل ثيم له متجر معاينة مستقل. جرّب الثيم في المتجر نفسه قبل ما تفعّله.</footer>
 </div>
 
 <script>
@@ -123,31 +122,9 @@ const $=s=>document.querySelector(s);
 const byId=id=>CONFIG.themes.find(t=>t.id===id);
 let current=byId(CONFIG.activities[0].themeId);
 
-/* عدادات محلية حقيقية: مرة واحدة لكل زائر لكل ثيم وإجراء */
-function bump(themeId,action){
-  try{
-    const seenKey=`zid-preview-seen:${themeId}:${action}`;
-    const countKey=`zid-preview-count:${themeId}:${action}`;
-    if(localStorage.getItem(seenKey)) return Number(localStorage.getItem(countKey)||0);
-    const next=Number(localStorage.getItem(countKey)||0)+1;
-    localStorage.setItem(countKey,String(next));
-    localStorage.setItem(seenKey,"1");
-    return next;
-  }catch(e){return 0}
-}
-function count(themeId,action){
-  try{return Number(localStorage.getItem(`zid-preview-count:${themeId}:${action}`)||0)}catch(e){return 0}
-}
-function refreshCounters(){
-  document.querySelectorAll("[data-counters]").forEach(el=>{
-    const id=el.dataset.counters;
-    el.textContent=`فتح المعاينة: ${count(id,"preview")} · ضغط «فعّل»: ${count(id,"activate")}`;
-  });
-}
-
-function selectTheme(theme,{countPreview=true}={}){
+function selectTheme(theme){
   current=theme;
-  $("#previewTitle").textContent=`المعاينة الحية — ${theme.name}`;
+  $("#previewTitle").textContent=`لقطة من متجر المعاينة — ${theme.name}`;
   $("#previewMeta").textContent=`${theme.activity} · ${theme.price}`;
   const shot=$("#previewShot");
   shot.src=theme.cover;
@@ -155,8 +132,6 @@ function selectTheme(theme,{countPreview=true}={}){
   $("#openFull").href=theme.preview;
   $("#activateMain").href=theme.market;
   document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.dataset.id===theme.id));
-  if(countPreview) bump(theme.id,"preview");
-  refreshCounters();
 }
 
 function renderActivities(){
@@ -190,10 +165,9 @@ function renderCards(){
     const body=document.createElement("div");body.className="card-body";
     body.innerHTML=`<h3></h3><div class="muted"></div><div class="price"></div>
       <div class="actions">
-        <button type="button" class="btn ghost" data-preview>عاين هنا</button>
+        <button type="button" class="btn ghost" data-preview>شوف اللقطة هنا</button>
         <a class="btn primary" target="_blank" rel="noopener" data-activate>فعّل الثيم</a>
-      </div>
-      <div class="counters" data-counters="${theme.id}"></div>`;
+      </div>`;
     body.querySelector("h3").textContent=theme.name;
     body.querySelector(".muted").textContent=theme.activity;
     body.querySelector(".price").textContent=theme.price;
@@ -203,7 +177,6 @@ function renderCards(){
     };
     const act=body.querySelector("[data-activate]");
     act.href=theme.market;
-    act.onclick=()=>{bump(theme.id,"activate");refreshCounters()};
     card.append(cover,body);box.appendChild(card);
   });
 }
@@ -232,9 +205,6 @@ function setMode(mode){
 }
 $("#mobileBtn").onclick=()=>setMode("mobile");
 $("#desktopBtn").onclick=()=>setMode("desktop");
-$("#openFull").onclick=()=>{bump(current.id,"preview");refreshCounters()};
-$("#activateMain").onclick=()=>{bump(current.id,"activate");refreshCounters()};
-
 renderActivities();renderCards();initCompare();selectTheme(current);
 </script>
 </body>
