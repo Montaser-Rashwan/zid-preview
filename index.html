@@ -33,7 +33,7 @@ h1{font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.15;margin:.2em 0}
 @media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}}
 .card{background:#fff;border:2px solid transparent;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(23,20,18,.06)}
-.card.active{border-color:#d9785f}
+.card.active{border-color:#d9785f;box-shadow:0 0 0 3px rgba(217,120,95,.35)}
 .cover{min-height:150px;display:flex;align-items:end;padding:16px;color:#fff;font-size:1.7rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));background-size:cover;background-position:center}
 .card-body{padding:16px}.price{font-size:1.25rem;font-weight:800}.muted{color:#6b6259}
 .counters{font-size:.9rem;color:#6b6259;margin-top:8px}
@@ -197,7 +197,10 @@ function renderCards(){
     body.querySelector("h3").textContent=theme.name;
     body.querySelector(".muted").textContent=theme.activity;
     body.querySelector(".price").textContent=theme.price;
-    body.querySelector("[data-preview]").onclick=()=>selectTheme(theme);
+    body.querySelector("[data-preview]").onclick=()=>{
+      selectTheme(theme);
+      document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"});
+    };
     const act=body.querySelector("[data-activate]");
     act.href=theme.market;
     act.onclick=()=>{bump(theme.id,"activate");refreshCounters()};
